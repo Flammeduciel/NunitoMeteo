@@ -1,6 +1,7 @@
 const GEO_API = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_API = "https://api.open-meteo.com/v1/forecast";
 const DEFAULT_CITY = "Brazzaville";
+const MAX_HISTORY = 5;
 
 const weatherDescriptions = {
   0: "Ciel dégagé",
@@ -50,6 +51,42 @@ const weatherIcons = {
   99: "⛈️",
 };
 
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("datadash_history")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveToHistory(city) {
+  const history = getHistory();
+  const filtered = history.filter((c) => c.toLowerCase() !== city.toLowerCase());
+  filtered.unshift(city);
+  const limited = filtered.slice(0, MAX_HISTORY);
+  localStorage.setItem("datadash_history", JSON.stringify(limited));
+  renderHistory();
+}
+
+function renderHistory() {
+  const history = getHistory();
+  const list = document.getElementById("history-list");
+  const section = document.getElementById("history");
+
+  if (history.length === 0) {
+    section.hidden = true;
+    return;
+  }
+
+  section.hidden = false;
+  list.innerHTML = history
+    .map(
+      (city) =>
+        `<li><button type="button" class="history__tag" data-city="${city}">${city}</button></li>`
+    )
+    .join("");
+}
+
 async function fetchGeocode(city) {
   try {
     const response = await fetch(
@@ -71,7 +108,7 @@ async function fetchWeather(latitude, longitude) {
     const params = new URLSearchParams({
       latitude,
       longitude,
-      current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+      current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure",
       daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset",
       timezone: "auto",
     });
@@ -90,6 +127,11 @@ function getWeatherInfo(code) {
   };
 }
 
+function formatTime(isoString) {
+  const date = new Date(isoString);
+  return date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+}
+
 function updateCurrentWeather(geocode, weather) {
   if (!weather?.current) return;
 
@@ -101,20 +143,17 @@ function updateCurrentWeather(geocode, weather) {
   document.getElementById("city-name").textContent = geocode.name;
   document.getElementById("description").textContent = weatherInfo.description;
   document.getElementById("feels-like").textContent = `Ressenti: ${Math.round(current.apparent_temperature)}°C`;
-  document.getElementById("humidity").textContent = `${current.relative_humidity_2m}%`;
+  document.getElementById("humidity").textContent = `${Math.round(current.relative_humidity_2m)}%`;
   document.getElementById("wind").textContent = `${Math.round(current.wind_speed_10m)} km/h`;
+  document.getElementById("pressure").textContent = `${Math.round(current.surface_pressure)} hPa`;
 
   const icon = document.getElementById("weather-icon");
   icon.textContent = weatherInfo.icon;
   icon.setAttribute("alt", weatherInfo.description);
 
   if (daily?.sunrise?.[0] && daily?.sunset?.[0]) {
-    const sunrise = new Date(daily.sunrise[0]);
-    const sunset = new Date(daily.sunset[0]);
-    document.getElementById("sunrise").textContent =
-      sunrise.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    document.getElementById("sunset").textContent =
-      `Coucher: ${sunset.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+    document.getElementById("sunrise").textContent = formatTime(daily.sunrise[0]);
+    document.getElementById("sunset").textContent = `Coucher: ${formatTime(daily.sunset[0])}`;
   }
 }
 
@@ -126,9 +165,33 @@ async function loadWeather(city) {
   }
   const weather = await fetchWeather(geocode.latitude, geocode.longitude);
   updateCurrentWeather(geocode, weather);
+  saveToHistory(city);
+}
+
+function setupSearch() {
+  const form = document.getElementById("search-form");
+  const input = document.getElementById("city-input");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const city = input.value.trim();
+    if (city) {
+      loadWeather(city);
+      input.value = "";
+    }
+  });
+
+  document.getElementById("history-list").addEventListener("click", (e) => {
+    const tag = e.target.closest(".history__tag");
+    if (tag) {
+      loadWeather(tag.dataset.city);
+    }
+  });
 }
 
 async function init() {
+  setupSearch();
+  renderHistory();
   await loadWeather(DEFAULT_CITY);
 }
 
