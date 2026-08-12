@@ -1,20 +1,20 @@
 :root {
-  --color-primary: #b2eb06;
-  --color-primary-hover: #c3f42b;
-  --color-primary-dark: #8fbd02;
-  --color-primary-soft: #efffc2;
-  --color-secondary: #899dfe;
-  --color-secondary-soft: #e7ebff;
-  --color-ink: #070f36;
-  --color-ink-muted: #4f5674;
-  --color-surface: #fffbe7;
+  --color-primary: #4a90d9;
+  --color-primary-hover: #5a9fe8;
+  --color-primary-dark: #3a7bc8;
+  --color-primary-soft: #e8f0fe;
+  --color-secondary: #6c757d;
+  --color-secondary-soft: #f8f9fa;
+  --color-ink: #1a1a2e;
+  --color-ink-muted: #6c757d;
+  --color-surface: #ffffff;
   --color-white: #ffffff;
-  --color-danger: #c83f4d;
-  --color-danger-soft: #ffeaed;
+  --color-danger: #dc3545;
+  --color-danger-soft: #f8d7da;
   --radius-control: 12px;
   --radius-surface: 16px;
   --shadow-control: 0 5px 0;
-  --shadow-card: 0 8px 0 rgb(7 15 54 / 20%);
+  --shadow-card: 0 8px 0 rgb(0 0 0 / 10%);
 }
 
 *,
@@ -36,7 +36,7 @@ body {
   min-height: 100svh;
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at 50% 28%, #a9b5ff 0, var(--color-secondary) 32%, #4f5c9e 72%, var(--color-ink) 125%);
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   font-weight: 700;
 }
 
@@ -208,7 +208,7 @@ body {
   margin: 0 0 8px;
   font-size: 0.82rem;
   font-weight: 900;
-  color: #587500;
+  color: #4a90d9;
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -411,7 +411,7 @@ body {
   margin: 0 0 4px;
   font-size: 0.82rem;
   font-weight: 900;
-  color: #587500;
+  color: #4a90d9;
   text-transform: uppercase;
 }
 
@@ -495,7 +495,7 @@ body {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 900;
-  color: #587500;
+  color: #4a90d9;
   text-transform: uppercase;
 }
 
@@ -630,7 +630,7 @@ body {
   margin: 0 0 4px;
   font-size: 0.75rem;
   font-weight: 900;
-  color: #587500;
+  color: #4a90d9;
 }
 
 .historical__day-icon {
