@@ -1,6 +1,12 @@
-# DataDash
+# NunitoMeteo
 
 Dashboard météo interactif utilisant l'API Open-Meteo.
+
+## Aperçu
+
+<!-- Ajouter ici les images desktop et mobile -->
+<!-- ![Desktop](./preview-desktop.png) -->
+<!-- ![Mobile](./preview-mobile.png) -->
 
 ## Fonctionnalités
 
@@ -8,9 +14,10 @@ Dashboard météo interactif utilisant l'API Open-Meteo.
 - Description météo en français avec icônes emoji
 - Heures de lever et coucher du soleil
 - Layout responsive avec CSS Grid
-- Recherche de ville (Niveau 2)
-- Prévisions sur 5 jours (Niveau 3)
-- Historique des recherches (Niveau 3)
+- Recherche de ville
+- Prévisions sur 5 jours
+- Historique des recherches (5 dernières villes)
+- Gestion d'erreurs
 
 ## Installation
 
@@ -22,7 +29,7 @@ Dashboard météo interactif utilisant l'API Open-Meteo.
 ## Structure
 
 ```
-DataDash/
+NunitoMeteo/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -35,3 +42,9 @@ DataDash/
 - [Open-Meteo](https://open-meteo.com) - API météo gratuite sans clé
   - Geocoding : conversion nom de ville → coordinates
   - Forecast : météo actuelle et prévisions
+
+## Design
+
+- Police : Nunito
+- Palette : Vert lime (#b2eb06) + Bleu foncé (#070f36)
+- Style : Ombres 3D, border-radius 16px
