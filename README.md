@@ -1,20 +1,23 @@
 # DataDash
 
-Dashboard météo interactif utilisant l'API OpenWeatherMap.
+Dashboard météo interactif utilisant l'API Open-Meteo.
 
 ## Fonctionnalités
 
-- Affichage de la météo actuelle (température, description, humidité, vent)
-- Icône météo dynamique
-- Layout responsive avec CSS Grid
+- Affichage de la météo actuelle (température, ressenti, humidité, vent)
+- Description météo en français avec icônes emoji
 - Heures de lever et coucher du soleil
+- Layout responsive avec CSS Grid
+- Recherche de ville (Niveau 2)
+- Prévisions sur 5 jours (Niveau 3)
+- Historique des recherches (Niveau 3)
 
 ## Installation
 
 1. Cloner le repository
-2. Obtenir une clé API gratuite sur [OpenWeatherMap](https://openweathermap.org/api)
-3. Remplacer `VOTRE_CLE_API_ICI` dans `js/app.js` par votre clé
-4. Ouvrir `index.html` dans un navigateur
+2. Ouvrir `index.html` dans un navigateur
+
+> Pas de clé API requise ! Open-Meteo est gratuit et open source.
 
 ## Structure
 
@@ -29,4 +32,6 @@ DataDash/
 
 ## API Utilisée
 
-- [OpenWeatherMap API](https://openweathermap.org/api) - Endpoint: `weather`
+- [Open-Meteo](https://open-meteo.com) - API météo gratuite sans clé
+  - Geocoding : conversion nom de ville → coordinates
+  - Forecast : météo actuelle et prévisions

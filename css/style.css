@@ -156,8 +156,8 @@ body {
 }
 
 .widget__icon {
-  width: 64px;
-  height: 64px;
+  font-size: 48px;
+  line-height: 1;
   margin: 0 auto 8px;
 }
 
@@ -172,8 +172,7 @@ body {
 }
 
 .widget--main .widget__icon {
-  width: 80px;
-  height: 80px;
+  font-size: 64px;
   margin: 0;
 }
 
