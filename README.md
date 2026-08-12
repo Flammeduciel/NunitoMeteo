@@ -4,9 +4,12 @@ Dashboard météo interactif utilisant l'API Open-Meteo.
 
 ## Aperçu
 
-<!-- Ajouter ici les images desktop et mobile -->
-<!-- ![Desktop](./preview-desktop.png) -->
-<!-- ![Mobile](./preview-mobile.png) -->
+<table>
+  <tr>
+    <td><img src="./images/preview-desktop.png" alt="Aperçu desktop" width="100%"></td>
+    <td><img src="./images/preview-mobile.png" alt="Aperçu mobile" width="100%"></td>
+  </tr>
+</table>
 
 ## Fonctionnalités
 
