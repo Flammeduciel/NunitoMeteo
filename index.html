@@ -84,6 +84,21 @@
       <div class="tomorrow__content" id="tomorrow-content"></div>
     </section>
 
+    <section class="historical" id="historical" aria-label="Météo passée">
+      <h2 class="historical__title">Météo passée</h2>
+      <form class="historical__form" id="historical-form">
+        <div class="historical__dates">
+          <label for="date-start" class="sr-only">Date de début</label>
+          <input type="date" id="date-start" class="historical__input" required>
+          <span class="historical__separator">à</span>
+          <label for="date-end" class="sr-only">Date de fin</label>
+          <input type="date" id="date-end" class="historical__input" required>
+        </div>
+        <button type="submit" class="historical__button">Voir</button>
+      </form>
+      <div class="historical__result" id="historical-result"></div>
+    </section>
+
     <footer class="footer">
       <p>Données via <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
     </footer>
