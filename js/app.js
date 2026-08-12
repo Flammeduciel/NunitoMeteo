@@ -132,6 +132,40 @@ function formatTime(isoString) {
   return date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 }
 
+const DAYS_FR = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+
+function updateForecast(daily) {
+  if (!daily?.time) return;
+
+  const list = document.getElementById("forecast-list");
+  const forecastSection = document.getElementById("forecast");
+
+  const days = daily.time.slice(0, 5);
+  const codes = daily.weather_code.slice(0, 5);
+  const maxTemps = daily.temperature_2m_max.slice(0, 5);
+  const minTemps = daily.temperature_2m_min.slice(0, 5);
+
+  forecastSection.hidden = days.length === 0;
+
+  list.innerHTML = days
+    .map((date, i) => {
+      const d = new Date(date + "T12:00:00");
+      const dayName = i === 0 ? "Auj." : DAYS_FR[d.getDay()];
+      const weatherInfo = getWeatherInfo(codes[i]);
+      return `
+        <div class="forecast__day">
+          <p class="forecast__day-name">${dayName}</p>
+          <p class="forecast__day-icon" aria-hidden="true">${weatherInfo.icon}</p>
+          <p class="forecast__day-temps">
+            ${Math.round(maxTemps[i])}°
+            <span class="forecast__day-temp-min">${Math.round(minTemps[i])}°</span>
+          </p>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 function updateCurrentWeather(geocode, weather) {
   if (!weather?.current) return;
 
@@ -155,6 +189,8 @@ function updateCurrentWeather(geocode, weather) {
     document.getElementById("sunrise").textContent = formatTime(daily.sunrise[0]);
     document.getElementById("sunset").textContent = `Coucher: ${formatTime(daily.sunset[0])}`;
   }
+
+  updateForecast(daily);
 }
 
 async function loadWeather(city) {

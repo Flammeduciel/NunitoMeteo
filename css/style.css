@@ -323,3 +323,79 @@ body {
   white-space: nowrap;
   border-width: 0;
 }
+
+.forecast {
+  padding: 16px 0;
+}
+
+.forecast__title {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.forecast__list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.forecast__day {
+  border-radius: var(--radius-surface);
+  padding: clamp(12px, 3vw, 18px);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.forecast__day-name {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #587500;
+  text-transform: uppercase;
+}
+
+.forecast__day-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  margin: 0 0 4px;
+}
+
+.forecast__day-temps {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.forecast__day-temp-min {
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 639px) {
+  .forecast__list {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .forecast__day {
+    padding: 10px 4px;
+  }
+
+  .forecast__day-name {
+    font-size: 0.7rem;
+  }
+
+  .forecast__day-icon {
+    font-size: 1.4rem;
+  }
+
+  .forecast__day-temps {
+    font-size: 0.75rem;
+  }
+}
