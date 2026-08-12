@@ -146,6 +146,48 @@ body {
   outline-offset: 4px;
 }
 
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.tabs__button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 900;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.92rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  transition-property: background-color, color;
+  transition-duration: 160ms;
+}
+
+.tabs__button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+}
+
+.tabs__button--active {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.tabs__button:focus-visible {
+  outline: 4px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+.tabs__panel {
+  min-height: 0;
+}
+
 .dashboard {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

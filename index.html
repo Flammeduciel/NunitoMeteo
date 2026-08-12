@@ -39,65 +39,80 @@
       <p class="error__message" id="error-message"></p>
     </div>
 
-    <main class="dashboard" id="dashboard" aria-live="polite">
-      <section class="widget widget--main" aria-label="Météo actuelle">
-        <p class="widget__icon" id="weather-icon" aria-hidden="true"></p>
-        <div class="widget__info">
-          <p class="widget__value" id="temperature">--°C</p>
-          <p class="widget__label" id="city-name">Chargement...</p>
-          <p class="widget__label" id="description">--</p>
-        </div>
-        <div class="widget__details">
-          <p class="widget__label" id="feels-like">Ressenti: --°C</p>
-        </div>
-      </section>
+    <nav class="tabs" role="tablist" aria-label="Navigation">
+      <button class="tabs__button tabs__button--active" role="tab" aria-selected="true" aria-controls="panel-forecast" id="tab-forecast">
+        Prévisions
+      </button>
+      <button class="tabs__button" role="tab" aria-selected="false" aria-controls="panel-historical" id="tab-historical">
+        Historique
+      </button>
+    </nav>
 
-      <section class="widget" aria-label="Humidité">
-        <h2 class="widget__title">Humidité</h2>
-        <p class="widget__value" id="humidity">--%</p>
-      </section>
+    <div class="tabs__panels">
+      <div class="tabs__panel tabs__panel--active" role="tabpanel" id="panel-forecast" aria-labelledby="tab-forecast">
+        <main class="dashboard" id="dashboard" aria-live="polite">
+          <section class="widget widget--main" aria-label="Météo actuelle">
+            <p class="widget__icon" id="weather-icon" aria-hidden="true"></p>
+            <div class="widget__info">
+              <p class="widget__value" id="temperature">--°C</p>
+              <p class="widget__label" id="city-name">Chargement...</p>
+              <p class="widget__label" id="description">--</p>
+            </div>
+            <div class="widget__details">
+              <p class="widget__label" id="feels-like">Ressenti: --°C</p>
+            </div>
+          </section>
 
-      <section class="widget" aria-label="Vent">
-        <h2 class="widget__title">Vent</h2>
-        <p class="widget__value" id="wind">-- km/h</p>
-      </section>
+          <section class="widget" aria-label="Humidité">
+            <h2 class="widget__title">Humidité</h2>
+            <p class="widget__value" id="humidity">--%</p>
+          </section>
 
-      <section class="widget" aria-label="Pression">
-        <h2 class="widget__title">Pression</h2>
-        <p class="widget__value" id="pressure">-- hPa</p>
-      </section>
+          <section class="widget" aria-label="Vent">
+            <h2 class="widget__title">Vent</h2>
+            <p class="widget__value" id="wind">-- km/h</p>
+          </section>
 
-      <section class="widget" aria-label="Lever et coucher du soleil">
-        <h2 class="widget__title">Soleil</h2>
-        <p class="widget__value" id="sunrise">--:--</p>
-        <p class="widget__label" id="sunset">Coucher: --:--</p>
-      </section>
-    </main>
+          <section class="widget" aria-label="Pression">
+            <h2 class="widget__title">Pression</h2>
+            <p class="widget__value" id="pressure">-- hPa</p>
+          </section>
 
-    <section class="forecast" id="forecast" aria-label="Prévisions sur 5 jours">
-      <h2 class="forecast__title">Prévisions 5 jours</h2>
-      <div class="forecast__list" id="forecast-list"></div>
-    </section>
+          <section class="widget" aria-label="Lever et coucher du soleil">
+            <h2 class="widget__title">Soleil</h2>
+            <p class="widget__value" id="sunrise">--:--</p>
+            <p class="widget__label" id="sunset">Coucher: --:--</p>
+          </section>
+        </main>
 
-    <section class="tomorrow" id="tomorrow" aria-label="Météo de demain">
-      <h2 class="tomorrow__title">Demain</h2>
-      <div class="tomorrow__content" id="tomorrow-content"></div>
-    </section>
+        <section class="forecast" id="forecast" aria-label="Prévisions sur 5 jours">
+          <h2 class="forecast__title">Prévisions 5 jours</h2>
+          <div class="forecast__list" id="forecast-list"></div>
+        </section>
 
-    <section class="historical" id="historical" aria-label="Météo passée">
-      <h2 class="historical__title">Météo passée</h2>
-      <form class="historical__form" id="historical-form">
-        <div class="historical__dates">
-          <label for="date-start" class="sr-only">Date de début</label>
-          <input type="date" id="date-start" class="historical__input" required>
-          <span class="historical__separator">à</span>
-          <label for="date-end" class="sr-only">Date de fin</label>
-          <input type="date" id="date-end" class="historical__input" required>
-        </div>
-        <button type="submit" class="historical__button">Voir</button>
-      </form>
-      <div class="historical__result" id="historical-result"></div>
-    </section>
+        <section class="tomorrow" id="tomorrow" aria-label="Météo de demain">
+          <h2 class="tomorrow__title">Demain</h2>
+          <div class="tomorrow__content" id="tomorrow-content"></div>
+        </section>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-historical" aria-labelledby="tab-historical" hidden>
+        <section class="historical" id="historical" aria-label="Météo passée">
+          <h2 class="historical__title">Météo passée</h2>
+          <form class="historical__form" id="historical-form">
+            <div class="historical__dates">
+              <label for="date-start" class="sr-only">Date de début</label>
+              <input type="date" id="date-start" class="historical__input" required>
+              <span class="historical__separator">à</span>
+              <label for="date-end" class="sr-only">Date de fin</label>
+              <input type="date" id="date-end" class="historical__input" required>
+            </div>
+            <button type="submit" class="historical__button">Voir</button>
+          </form>
+          <div class="historical__result" id="historical-result"></div>
+        </section>
+      </div>
+    </div>
 
     <footer class="footer">
       <p>Données via <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>

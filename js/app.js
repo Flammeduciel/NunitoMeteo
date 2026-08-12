@@ -386,6 +386,30 @@ function setupHistorical() {
   });
 }
 
+function setupTabs() {
+  const tabs = document.querySelectorAll(".tabs__button");
+  const panels = document.querySelectorAll(".tabs__panel");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => {
+        t.classList.remove("tabs__button--active");
+        t.setAttribute("aria-selected", "false");
+      });
+      panels.forEach((p) => {
+        p.classList.remove("tabs__panel--active");
+        p.hidden = true;
+      });
+
+      tab.classList.add("tabs__button--active");
+      tab.setAttribute("aria-selected", "true");
+      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      panel.classList.add("tabs__panel--active");
+      panel.hidden = false;
+    });
+  });
+}
+
 function setupSearch() {
   const form = document.getElementById("search-form");
   const input = document.getElementById("city-input");
@@ -408,6 +432,7 @@ function setupSearch() {
 }
 
 async function init() {
+  setupTabs();
   setupSearch();
   setupHistorical();
   renderHistory();
