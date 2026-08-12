@@ -1,4 +1,4 @@
-const API_KEY = "VOTRE_CLE_API_ICI";
+const API_KEY = "1fdaf89219d6aec77ff971850770cba2";
 const DEFAULT_CITY = "Brazzaville";
 const API_BASE = "https://api.openweathermap.org/data/2.5";
 

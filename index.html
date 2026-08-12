@@ -13,32 +13,51 @@
     <p class="header__subtitle">Dashboard Météo Interactif</p>
   </header>
 
-  <main class="dashboard" id="dashboard">
-    <section class="widget widget--temperature" aria-label="Température actuelle">
-      <h2 class="widget__title">Température</h2>
-      <p class="widget__value" id="temperature">--°C</p>
-      <p class="widget__label" id="city-name">Chargement...</p>
+  <form class="search" id="search-form" role="search" aria-label="Rechercher une ville">
+    <label for="city-input" class="sr-only">Nom de la ville</label>
+    <input
+      type="text"
+      id="city-input"
+      class="search__input"
+      placeholder="Rechercher une ville..."
+      autocomplete="off"
+      required
+    >
+    <button type="submit" class="search__button">Rechercher</button>
+  </form>
+
+  <main class="dashboard" id="dashboard" aria-live="polite">
+    <section class="widget widget--main" aria-label="Météo actuelle">
+      <img class="widget__icon" id="weather-icon" src="" alt="">
+      <div class="widget__info">
+        <p class="widget__value" id="temperature">--°C</p>
+        <p class="widget__label" id="city-name">Chargement...</p>
+        <p class="widget__label" id="description">--</p>
+      </div>
+      <div>
+        <p class="widget__label" id="feels-like">Ressenti: --°C</p>
+      </div>
     </section>
 
-    <section class="widget widget--description" aria-label="Description du temps">
-      <h2 class="widget__title">Conditions</h2>
-      <img class="widget__icon" id="weather-icon" src="" alt="" aria-hidden="true">
-      <p class="widget__value" id="description">--</p>
-    </section>
-
-    <section class="widget widget--humidity" aria-label="Humidité">
+    <section class="widget" aria-label="Humidité">
       <h2 class="widget__title">Humidité</h2>
       <p class="widget__value" id="humidity">--%</p>
     </section>
 
-    <section class="widget widget--wind" aria-label="Vent">
+    <section class="widget" aria-label="Vent">
       <h2 class="widget__title">Vent</h2>
       <p class="widget__value" id="wind">-- km/h</p>
     </section>
 
-    <section class="widget widget--time" aria-label="Heure locale">
-      <h2 class="widget__title">Heure locale</h2>
-      <p class="widget__value" id="local-time">--:--</p>
+    <section class="widget" aria-label="Pression">
+      <h2 class="widget__title">Pression</h2>
+      <p class="widget__value" id="pressure">-- hPa</p>
+    </section>
+
+    <section class="widget" aria-label="Lever et coucher du soleil">
+      <h2 class="widget__title">Soleil</h2>
+      <p class="widget__value" id="sunrise">--:--</p>
+      <p class="widget__label" id="sunset">Coucher: --:--</p>
     </section>
   </main>
 
