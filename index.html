@@ -30,6 +30,10 @@
       <button type="submit" class="search__button">Rechercher</button>
     </form>
 
+    <div class="error" id="error" role="alert" hidden>
+      <p class="error__message" id="error-message"></p>
+    </div>
+
     <main class="dashboard" id="dashboard" aria-live="polite">
       <section class="widget widget--main" aria-label="Météo actuelle">
         <p class="widget__icon" id="weather-icon" aria-hidden="true"></p>
@@ -68,6 +72,11 @@
     <section class="forecast" id="forecast" aria-label="Prévisions sur 5 jours">
       <h2 class="forecast__title">Prévisions 5 jours</h2>
       <div class="forecast__list" id="forecast-list"></div>
+    </section>
+
+    <section class="tomorrow" id="tomorrow" aria-label="Météo de demain">
+      <h2 class="tomorrow__title">Demain</h2>
+      <div class="tomorrow__content" id="tomorrow-content"></div>
     </section>
 
     <aside class="history" id="history" aria-label="Historique des recherches">
