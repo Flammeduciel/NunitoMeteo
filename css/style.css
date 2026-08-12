@@ -7,8 +7,8 @@
   --color-secondary-soft: #f8f9fa;
   --color-ink: #1a1a2e;
   --color-ink-muted: #6c757d;
-  --color-surface: #ffffff;
-  --color-white: #ffffff;
+  --color-surface: #f0f2f5;
+  --color-white: #f8f9fa;
   --color-danger: #dc3545;
   --color-danger-soft: #f8d7da;
   --radius-control: 12px;
@@ -237,7 +237,7 @@ body {
 
 .widget--main {
   grid-column: 1 / -1;
-  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-surface));
+  background: linear-gradient(135deg, #e8f0fe, #f0f2f5);
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 24px;
