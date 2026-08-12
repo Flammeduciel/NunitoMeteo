@@ -30,6 +30,11 @@
       <button type="submit" class="search__button">Rechercher</button>
     </form>
 
+    <aside class="history" id="history" aria-label="Historique des recherches">
+      <h2 class="history__title">Recherches récentes</h2>
+      <ul class="history__list" id="history-list"></ul>
+    </aside>
+
     <div class="error" id="error" role="alert" hidden>
       <p class="error__message" id="error-message"></p>
     </div>
@@ -78,11 +83,6 @@
       <h2 class="tomorrow__title">Demain</h2>
       <div class="tomorrow__content" id="tomorrow-content"></div>
     </section>
-
-    <aside class="history" id="history" aria-label="Historique des recherches">
-      <h2 class="history__title">Recherches récentes</h2>
-      <ul class="history__list" id="history-list"></ul>
-    </aside>
 
     <footer class="footer">
       <p>Données via <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
