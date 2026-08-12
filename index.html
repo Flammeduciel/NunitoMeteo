@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DataDash - Dashboard météo interactif">
+  <title>DataDash - Dashboard Météo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">DataDash</h1>
+    <p class="header__subtitle">Dashboard Météo Interactif</p>
+  </header>
+
+  <main class="dashboard" id="dashboard">
+    <section class="widget widget--temperature" aria-label="Température actuelle">
+      <h2 class="widget__title">Température</h2>
+      <p class="widget__value" id="temperature">--°C</p>
+      <p class="widget__label" id="city-name">Chargement...</p>
+    </section>
+
+    <section class="widget widget--description" aria-label="Description du temps">
+      <h2 class="widget__title">Conditions</h2>
+      <img class="widget__icon" id="weather-icon" src="" alt="" aria-hidden="true">
+      <p class="widget__value" id="description">--</p>
+    </section>
+
+    <section class="widget widget--humidity" aria-label="Humidité">
+      <h2 class="widget__title">Humidité</h2>
+      <p class="widget__value" id="humidity">--%</p>
+    </section>
+
+    <section class="widget widget--wind" aria-label="Vent">
+      <h2 class="widget__title">Vent</h2>
+      <p class="widget__value" id="wind">-- km/h</p>
+    </section>
+
+    <section class="widget widget--time" aria-label="Heure locale">
+      <h2 class="widget__title">Heure locale</h2>
+      <p class="widget__value" id="local-time">--:--</p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
