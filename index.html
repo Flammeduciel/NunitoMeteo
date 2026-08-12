@@ -12,72 +12,72 @@
 </head>
 <body>
   <div class="app">
-    <header class="header">
-      <h1 class="header__brand">DataDash</h1>
-      <p class="header__subtitle">Dashboard Météo Interactif</p>
-    </header>
-
-    <form class="search" id="search-form" role="search" aria-label="Rechercher une ville">
-      <label for="city-input" class="sr-only">Nom de la ville</label>
-      <input
-        type="text"
-        id="city-input"
-        class="search__input"
-        placeholder="Rechercher une ville..."
-        autocomplete="off"
-        required
-      >
-      <button type="submit" class="search__button">Rechercher</button>
-    </form>
-
-    <main class="dashboard" id="dashboard" aria-live="polite">
-      <section class="widget widget--main" aria-label="Météo actuelle">
-        <p class="widget__icon" id="weather-icon" aria-hidden="true"></p>
-        <div class="widget__info">
-          <p class="widget__value" id="temperature">--°C</p>
-          <p class="widget__label" id="city-name">Chargement...</p>
-          <p class="widget__label" id="description">--</p>
+    <aside class="sidebar" aria-label="Météo actuelle">
+      <h1 class="sidebar__brand">DataDash</h1>
+      <div class="sidebar__weather">
+        <p class="sidebar__icon" id="weather-icon" aria-hidden="true"></p>
+        <p class="sidebar__temperature" id="temperature">--°C</p>
+        <p class="sidebar__city" id="city-name">Chargement...</p>
+        <p class="sidebar__description" id="description">--</p>
+      </div>
+      <div class="sidebar__details">
+        <div class="sidebar__detail">
+          <span class="sidebar__detail-label">Ressenti</span>
+          <span class="sidebar__detail-value" id="feels-like">--°C</span>
         </div>
-        <div class="widget__details">
-          <p class="widget__label" id="feels-like">Ressenti: --°C</p>
+        <div class="sidebar__detail">
+          <span class="sidebar__detail-label">Humidité</span>
+          <span class="sidebar__detail-value" id="humidity">--%</span>
         </div>
-      </section>
-
-      <section class="widget" aria-label="Humidité">
-        <h2 class="widget__title">Humidité</h2>
-        <p class="widget__value" id="humidity">--%</p>
-      </section>
-
-      <section class="widget" aria-label="Vent">
-        <h2 class="widget__title">Vent</h2>
-        <p class="widget__value" id="wind">-- km/h</p>
-      </section>
-
-      <section class="widget" aria-label="Pression">
-        <h2 class="widget__title">Pression</h2>
-        <p class="widget__value" id="pressure">-- hPa</p>
-      </section>
-
-      <section class="widget" aria-label="Lever et coucher du soleil">
-        <h2 class="widget__title">Soleil</h2>
-        <p class="widget__value" id="sunrise">--:--</p>
-        <p class="widget__label" id="sunset">Coucher: --:--</p>
-      </section>
-    </main>
-
-    <section class="forecast" id="forecast" aria-label="Prévisions sur 5 jours">
-      <h2 class="forecast__title">Prévisions 5 jours</h2>
-      <div class="forecast__list" id="forecast-list"></div>
-    </section>
-
-    <aside class="history" id="history" aria-label="Historique des recherches">
-      <h2 class="history__title">Recherches récentes</h2>
-      <ul class="history__list" id="history-list"></ul>
+        <div class="sidebar__detail">
+          <span class="sidebar__detail-label">Vent</span>
+          <span class="sidebar__detail-value" id="wind">-- km/h</span>
+        </div>
+        <div class="sidebar__detail">
+          <span class="sidebar__detail-label">Pression</span>
+          <span class="sidebar__detail-value" id="pressure">-- hPa</span>
+        </div>
+      </div>
+      <div class="sidebar__sun">
+        <div class="sidebar__sun-item">
+          <span class="sidebar__sun-label">Lever</span>
+          <span class="sidebar__sun-value" id="sunrise">--:--</span>
+        </div>
+        <div class="sidebar__sun-item">
+          <span class="sidebar__sun-label">Coucher</span>
+          <span class="sidebar__sun-value" id="sunset">--:--</span>
+        </div>
+      </div>
     </aside>
 
-    <footer class="footer">
-      <p>Données via <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
-    </footer>
+    <div class="content">
+      <form class="search" id="search-form" role="search" aria-label="Rechercher une ville">
+        <label for="city-input" class="sr-only">Nom de la ville</label>
+        <input
+          type="text"
+          id="city-input"
+          class="search__input"
+          placeholder="Rechercher une ville..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="search__button">Rechercher</button>
+      </form>
+
+      <section class="forecast" id="forecast" aria-label="Prévisions sur 5 jours">
+        <h2 class="forecast__title">Prévisions 5 jours</h2>
+        <div class="forecast__list" id="forecast-list"></div>
+      </section>
+
+      <aside class="history" id="history" aria-label="Historique des recherches">
+        <h2 class="history__title">Recherches récentes</h2>
+        <ul class="history__list" id="history-list"></ul>
+      </aside>
+
+      <footer class="footer">
+        <p>Données via <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+      </footer>
+    </div>
   </div>
 
   <script src="js/app.js"></script>
