@@ -54,6 +54,8 @@ const weatherIcons = {
 const DAYS_FR = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
 const DAYS_FR_SHORT = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
 
+const HISTORICAL_API = "https://archive-api.open-meteo.com/v1/archive";
+
 function showError(message) {
   const errorEl = document.getElementById("error");
   const messageEl = document.getElementById("error-message");
@@ -271,6 +273,117 @@ async function loadWeather(city) {
 
   updateCurrentWeather(geocodeResult.data, weather);
   saveToHistory(city);
+
+  window.__currentGeocode = geocodeResult.data;
+}
+
+async function fetchHistorical(latitude, longitude, startDate, endDate) {
+  try {
+    const params = new URLSearchParams({
+      latitude,
+      longitude,
+      start_date: startDate,
+      end_date: endDate,
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum",
+      timezone: "auto",
+    });
+    const response = await fetch(`${HISTORICAL_API}?${params}`);
+    if (!response.ok) {
+      throw new Error(`Erreur réseau (${response.status})`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("Erreur historical :", error);
+    return null;
+  }
+}
+
+function updateHistoricalResult(data) {
+  const resultEl = document.getElementById("historical-result");
+
+  if (!data?.daily?.time || data.daily.time.length === 0) {
+    resultEl.innerHTML = `<p class="widget__label">Aucune donnée pour cette période.</p>`;
+    return;
+  }
+
+  const days = data.daily.time;
+  const codes = data.daily.weather_code;
+  const maxTemps = data.daily.temperature_2m_max;
+  const minTemps = data.daily.temperature_2m_min;
+  const precipitation = data.daily.precipitation_sum;
+
+  const html = days
+    .map((date, i) => {
+      const d = new Date(date + "T12:00:00");
+      const dayShort = `${d.getDate()}/${d.getMonth() + 1}`;
+      const weatherInfo = getWeatherInfo(codes[i]);
+      const rain = precipitation[i] > 0 ? `${precipitation[i].toFixed(1)} mm` : "";
+
+      return `
+        <div class="historical__day">
+          <p class="historical__day-date">${dayShort}</p>
+          <p class="historical__day-icon" aria-hidden="true">${weatherInfo.icon}</p>
+          <p class="historical__day-temps">
+            ${Math.round(maxTemps[i])}° / <span class="historical__day-temp-min">${Math.round(minTemps[i])}°</span>
+          </p>
+          ${rain ? `<p class="historical__day-rain">${rain}</p>` : ""}
+        </div>
+      `;
+    })
+    .join("");
+
+  resultEl.innerHTML = `<div class="historical__grid">${html}</div>`;
+}
+
+function setupHistorical() {
+  const form = document.getElementById("historical-form");
+  const dateStart = document.getElementById("date-start");
+  const dateEnd = document.getElementById("date-end");
+
+  const today = new Date();
+  const lastWeek = new Date(today);
+  lastWeek.setDate(lastWeek.getDate() - 7);
+
+  dateEnd.value = today.toISOString().split("T")[0];
+  dateStart.value = lastWeek.toISOString().split("T")[0];
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!window.__currentGeocode) {
+      showError("Veuillez d'abord rechercher une ville.");
+      return;
+    }
+
+    const start = dateStart.value;
+    const end = dateEnd.value;
+
+    if (!start || !end) {
+      showError("Veuillez sélectionner les deux dates.");
+      return;
+    }
+
+    if (new Date(start) > new Date(end)) {
+      showError("La date de début doit être avant la date de fin.");
+      return;
+    }
+
+    hideError();
+
+    const data = await fetchHistorical(
+      window.__currentGeocode.latitude,
+      window.__currentGeocode.longitude,
+      start,
+      end
+    );
+
+    if (!data) {
+      showError("Impossible de récupérer l'historique. Réessayez plus tard.");
+      return;
+    }
+
+    updateHistoricalResult(data);
+  });
 }
 
 function setupSearch() {
@@ -296,6 +409,7 @@ function setupSearch() {
 
 async function init() {
   setupSearch();
+  setupHistorical();
   renderHistory();
   await loadWeather(DEFAULT_CITY);
 }
