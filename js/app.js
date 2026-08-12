@@ -51,6 +51,20 @@ const weatherIcons = {
   99: "⛈️",
 };
 
+const DAYS_FR = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const DAYS_FR_SHORT = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+
+function showError(message) {
+  const errorEl = document.getElementById("error");
+  const messageEl = document.getElementById("error-message");
+  messageEl.textContent = message;
+  errorEl.hidden = false;
+}
+
+function hideError() {
+  document.getElementById("error").hidden = true;
+}
+
 function getHistory() {
   try {
     return JSON.parse(localStorage.getItem("datadash_history")) || [];
@@ -92,14 +106,17 @@ async function fetchGeocode(city) {
     const response = await fetch(
       `${GEO_API}?name=${encodeURIComponent(city)}&count=1&language=fr`
     );
+    if (!response.ok) {
+      throw new Error(`Erreur réseau (${response.status})`);
+    }
     const data = await response.json();
     if (!data.results || data.results.length === 0) {
-      return null;
+      return { error: "not_found" };
     }
-    return data.results[0];
+    return { data: data.results[0] };
   } catch (error) {
     console.error("Erreur geocoding :", error);
-    return null;
+    return { error: "network" };
   }
 }
 
@@ -109,10 +126,13 @@ async function fetchWeather(latitude, longitude) {
       latitude,
       longitude,
       current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure",
-      daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,wind_speed_10m_max",
       timezone: "auto",
     });
     const response = await fetch(`${WEATHER_API}?${params}`);
+    if (!response.ok) {
+      throw new Error(`Erreur réseau (${response.status})`);
+    }
     return await response.json();
   } catch (error) {
     console.error("Erreur weather :", error);
@@ -132,8 +152,6 @@ function formatTime(isoString) {
   return date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 }
 
-const DAYS_FR = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
-
 function updateForecast(daily) {
   if (!daily?.time) return;
 
@@ -150,7 +168,7 @@ function updateForecast(daily) {
   list.innerHTML = days
     .map((date, i) => {
       const d = new Date(date + "T12:00:00");
-      const dayName = i === 0 ? "Auj." : DAYS_FR[d.getDay()];
+      const dayName = i === 0 ? "Auj." : DAYS_FR_SHORT[d.getDay()];
       const weatherInfo = getWeatherInfo(codes[i]);
       return `
         <div class="forecast__day">
@@ -164,6 +182,42 @@ function updateForecast(daily) {
       `;
     })
     .join("");
+}
+
+function updateTomorrow(daily) {
+  if (!daily?.time || daily.time.length < 2) {
+    document.getElementById("tomorrow").hidden = true;
+    return;
+  }
+
+  const tomorrowIndex = 1;
+  const date = daily.time[tomorrowIndex];
+  const code = daily.weather_code[tomorrowIndex];
+  const maxTemp = daily.temperature_2m_max[tomorrowIndex];
+  const minTemp = daily.temperature_2m_min[tomorrowIndex];
+  const precipitation = daily.precipitation_probability_max?.[tomorrowIndex];
+  const wind = daily.wind_speed_10m_max?.[tomorrowIndex];
+
+  const d = new Date(date + "T12:00:00");
+  const dayName = DAYS_FR[d.getDay()];
+  const weatherInfo = getWeatherInfo(code);
+
+  const details = [];
+  if (precipitation !== undefined) details.push(`Précipitations: ${Math.round(precipitation)}%`);
+  if (wind !== undefined) details.push(`Vent max: ${Math.round(wind)} km/h`);
+
+  document.getElementById("tomorrow").hidden = false;
+  document.getElementById("tomorrow-content").innerHTML = `
+    <p class="tomorrow__icon" aria-hidden="true">${weatherInfo.icon}</p>
+    <div class="tomorrow__info">
+      <p class="tomorrow__day">${dayName}</p>
+      <p class="tomorrow__desc">${weatherInfo.description}</p>
+      <p class="tomorrow__temps">
+        ${Math.round(maxTemp)}° / <span class="tomorrow__temp-min">${Math.round(minTemp)}°</span>
+      </p>
+      ${details.length > 0 ? `<p class="tomorrow__details">${details.join(" · ")}</p>` : ""}
+    </div>
+  `;
 }
 
 function updateCurrentWeather(geocode, weather) {
@@ -191,16 +245,31 @@ function updateCurrentWeather(geocode, weather) {
   }
 
   updateForecast(daily);
+  updateTomorrow(daily);
 }
 
 async function loadWeather(city) {
-  const geocode = await fetchGeocode(city);
-  if (!geocode) {
-    document.getElementById("city-name").textContent = "Ville non trouvée";
+  hideError();
+
+  const geocodeResult = await fetchGeocode(city);
+
+  if (geocodeResult.error) {
+    if (geocodeResult.error === "not_found") {
+      showError(`Ville "${city}" introuvable. Vérifiez l'orthographe.`);
+    } else {
+      showError("Erreur de connexion. Vérifiez votre connexion internet.");
+    }
     return;
   }
-  const weather = await fetchWeather(geocode.latitude, geocode.longitude);
-  updateCurrentWeather(geocode, weather);
+
+  const weather = await fetchWeather(geocodeResult.data.latitude, geocodeResult.data.longitude);
+
+  if (!weather) {
+    showError("Impossible de récupérer les données météo. Réessayez plus tard.");
+    return;
+  }
+
+  updateCurrentWeather(geocodeResult.data, weather);
   saveToHistory(city);
 }
 
